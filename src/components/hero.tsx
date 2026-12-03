@@ -15,7 +15,7 @@ export function Hero() {
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{profile.tagline}</p>
 
           <div className="mt-7 flex flex-wrap gap-2">
-            {profile.availability.map((item) => (
+            {profile.badges.map((item) => (
               <span key={item} className="badge">
                 {item}
               </span>

@@ -1,6 +1,6 @@
 // Single source of truth for site content.
-// Kept at the same disclosure level as the public CV; the government client
-// from the contract engagement is referenced by sector, not by name.
+// The page is public, so it carries no internal figures, and government work is
+// described by sector, not by name.
 
 export type ExperienceItem = {
   company: string;
@@ -39,20 +39,22 @@ export const profile = {
   role: "Senior Software Engineer",
   tagline:
     "I build and integrate production fintech and public-sector platforms — full-stack, from API to UI.",
-  location: "East Java, Indonesia",
-  availability: ["Open to remote — worldwide", "Relocation: SG · AU · NZ"],
+  badges: ["East Java, Indonesia · UTC+7", "Remote since 2021"],
   email: "hendra@hendragunawan.com",
   linkedin: "https://www.linkedin.com/in/hendra-gunawan-73b04517a",
   github: "https://github.com/hkgunawan",
   summary:
-    "Senior software engineer with 7+ years building and integrating production web and mobile systems across fintech, e-commerce, and public-sector platforms. Full-stack across React / Next.js, Node.js, and PHP / Laravel — with a track record of third-party API integration, legacy-system modernization, and shipping working software under real-world constraints.",
+    "Senior full-stack engineer with nearly 8 years in fintech, e-commerce and the public sector. Main stack: TypeScript, Node.js (NestJS), React / Next.js, PostgreSQL and Kafka, plus PHP / Laravel. Strongest at connecting systems that were not built to work together.",
 };
 
 export const terminalLines: { cmd: string; out: string }[] = [
   { cmd: "whoami", out: "Hendra Gunawan — Senior Software Engineer" },
-  { cmd: "cat stack.txt", out: "React · Next.js · Node.js · TypeScript · PHP / Laravel" },
-  { cmd: "cat focus.txt", out: "Fintech · public-sector · 7+ years shipping production systems" },
-  { cmd: "cat status.txt", out: "Open to remote (worldwide) · Relocation: SG · AU · NZ" },
+  {
+    cmd: "cat stack.txt",
+    out: "TypeScript · Node.js · NestJS · React · Next.js · PostgreSQL · Kafka · PHP · Laravel",
+  },
+  { cmd: "cat focus.txt", out: "Fintech · public-sector · nearly 8 years shipping production systems" },
+  { cmd: "cat strengths.txt", out: "Connecting systems that were not built to work together" },
 ];
 
 export const experience: ExperienceItem[] = [
@@ -62,27 +64,27 @@ export const experience: ExperienceItem[] = [
     period: "Jun 2021 — Present",
     location: "Singapore · Remote",
     summary:
-      "MAS-licensed robo-advisory platform managing roughly US$190M in assets for thousands of retail and corporate clients.",
+      "MAS-licensed robo-advisory platform in Singapore, serving retail and corporate investors.",
     highlights: [
-      "Build and maintain the full-stack web and mobile apps used daily by retail and corporate investors.",
-      "Own external integrations and onboarding end to end — the connective tissue between the platform and brokers, data providers, and e-signature.",
-      "Part of the team modernizing a legacy PHP platform toward a React / Next.js + Node.js stack.",
+      "Core platform team on a company-wide modernization, from an established PHP platform to an event-driven architecture.",
+      "Responsible for integrations with outside partners, from the first API test to production: brokers, e-signature and client onboarding.",
+      "Build and maintain the web and mobile apps that retail and corporate investors use.",
     ],
-    stack: ["PHP", "Laravel", "React", "React Native", "Node.js", "MySQL", "Oracle", "AWS", "Docker"],
-  },
-  {
-    company: "MavenTree Technology",
-    role: "Senior Software Engineer (Contract)",
-    period: "Nov 2025 — Apr 2026",
-    location: "Singapore · Remote",
-    summary:
-      "A national careers platform commissioned by a Singapore government workforce-development agency, serving job seekers, employers, and career coaches.",
-    highlights: [
-      "Delivered features across a four-service architecture — content, events, identity, and shared services.",
-      "Integrated an external identity API for persona management — building a dedicated update endpoint to work around upstream reliability constraints.",
-      "Shipped admin tooling: AI-assisted tag suggestion and virtual job-interview event management.",
+    stack: [
+      "TypeScript",
+      "NestJS",
+      "React",
+      "Next.js",
+      "React Native",
+      "PHP",
+      "Laravel",
+      "PostgreSQL",
+      "MySQL",
+      "Oracle",
+      "Kafka",
+      "AWS",
+      "Docker",
     ],
-    stack: ["Next.js", "React", "Node.js", "MongoDB", "RabbitMQ", "WebSockets", "AWS ECS", "Docker"],
   },
   {
     company: "Asia Commerce Network",
@@ -104,28 +106,28 @@ export const selectedWork: WorkItem[] = [
     title: "Brokerage & Investment Integrations",
     context: "AutoWealth · fintech",
     problem:
-      "Automated investing only works if trades execute reliably across multiple brokers — each with a different API, settlement model, and failure mode.",
+      "Automated investing only works if trades execute reliably across several brokers, each with a different API and different ways to fail.",
     solution:
-      "Built and maintained the integrations with Moomoo, iFAST, and Phillip Securities end to end — order execution, portfolio sync, and reconciliation — plus legally binding e-signature onboarding via Dropbox Sign.",
+      "Built the API integration layer for Moomoo, iFAST and Phillip Securities that automated trade execution runs on, plus legally binding e-signatures through Dropbox Sign. Where an API and its documentation differ, I test every parameter and cover the real behaviour with automated tests.",
     stack: ["Node.js", "PHP / Laravel", "REST", "AWS"],
   },
   {
-    title: "Service Curator — Recommendation Engine",
-    context: "Gov careers platform · microservices",
+    title: "Recommendation Engine for a Careers Platform",
+    context: "Public sector · microservices",
     problem:
-      "Surface the most relevant articles and events to each job seeker, with the underlying data spread across four independent services.",
+      "A government careers platform wanted to show each job seeker the most relevant articles and events, but the data was spread across four separate services.",
     solution:
-      "Designed a personalised recommendation engine that scores content against each user's career persona and interest tags, coordinating across four microservices over a RabbitMQ message bus.",
-    stack: ["Next.js", "Node.js", "MongoDB", "RabbitMQ"],
+      "Sole person in charge of the recommendation engine: agreed the matching rules with stakeholders, built the backend and the screens, and took it to production. Also integrated an external identity API and kept persona updates separate from it, so its errors could not break them.",
+    stack: ["TypeScript", "Next.js", "Node.js", "MongoDB", "RabbitMQ", "AWS ECS"],
   },
   {
-    title: "Legacy → Modern Migration",
+    title: "Connecting Two Architectures",
     context: "AutoWealth · modernization",
     problem:
-      "A mature, revenue-critical PHP platform had to move to a modern stack without disrupting live clients or pausing feature work.",
+      "A mature, revenue-critical PHP platform has to keep serving live clients while a new event-driven system is built next to it.",
     solution:
-      "Helping migrate the codebase toward React / Next.js + Node.js incrementally — shipping new features on the modern stack while progressively replacing legacy screens and services.",
-    stack: ["React", "Next.js", "Node.js", "PHP"],
+      "Building the integration service that connects the two, and contributing to the new domain services, so the move can happen step by step instead of in one risky switch.",
+    stack: ["TypeScript", "NestJS", "PostgreSQL", "Kafka", "PHP"],
   },
 ];
 
@@ -133,37 +135,67 @@ export const liveProjects: Project[] = [
   {
     title: "Markets",
     blurb:
-      "A personal markets dashboard for gold, crypto, indices and stocks — live candlestick and Heikin-Ashi charts with faithful community indicators, a one-glance signals view, an earnings calendar, company fundamentals, and real regulatory data: near-real-time insider buys (SEC Form 4) and 13F “smart-money” fund accumulation.",
+      "A live dashboard for gold, crypto, indices and stocks: candlestick and Heikin-Ashi charts, a signals view, a stock screener, an earnings calendar, and real SEC data on insider buys (Form 4) and fund holdings (13F).",
     highlights: [
-      "Supertrend and Ultimate-MACD indicators ported faithfully from their TradingView Pine scripts as pure, unit-tested functions.",
-      "Multi-provider data (Finnhub · Twelve Data · Steam) with graceful fallback and rate-limit-aware caching — never a blank screen.",
-      "A Signals page that synthesizes trend, momentum, insider buying and fund accumulation per ticker.",
+      "An LLM writes a short daily brief. It goes live only if every ticker and dollar figure matches the source data. If not, the last good brief stays up.",
+      "The evals are in the repo: a prompt fix took them from 4 of 7 outputs passing to 5 of 5, on a small sample.",
+      "130+ tests run on every push. The scheduled data jobs open an alert when they fail and close it when they recover.",
+      "Supertrend and Ultimate-MACD indicators ported from their TradingView Pine scripts as pure, unit-tested functions.",
     ],
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind", "lightweight-charts", "Vitest"],
+    stack: [
+      "TypeScript",
+      "Next.js 16",
+      "React 19",
+      "Google Gemini",
+      "lightweight-charts",
+      "GitHub Actions",
+      "Vitest",
+    ],
     live: "https://markets.hendragunawan.com",
     repo: "https://github.com/hkgunawan/market-dashboard",
   },
   {
     title: "Game Ranker",
     blurb:
-      "An interactive leaderboard of the best PC & PlayStation games (2015→today). 800 titles auto-discovered from RAWG and scored by blending Metacritic critics with real Steam player sentiment on a tunable critics↔players weighting. Filter by year, platform, genre and mode, with a per-game breakdown.",
+      "A leaderboard of about 800 PC and PlayStation games (2015 to today), found through RAWG and scored by blending Metacritic critics with Steam player reviews. You choose how much each side counts, and filter by year, platform, genre and mode.",
     highlights: [
-      "Fully automated, self-updating pipeline — a weekly GitHub Actions cron rebuilds the dataset; no runtime API calls, fully static.",
+      "A weekly GitHub Actions job rebuilds the data. The site is fully static, with no API calls at runtime.",
+      "When an upstream API was retired, that job kept passing with empty data. Now it checks the data itself: below a 60% match rate it stops and raises an alert, and the site keeps the last good version.",
       "Transparent, unit-tested ranking model with sample-size confidence weighting.",
-      "Shareable static “best of” pages (per year and genre) with generated social-preview cards and a sitemap.",
+      "Shareable “best of” pages per year and genre, with generated social-preview cards.",
     ],
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind", "GitHub Actions", "Vitest"],
+    stack: ["TypeScript", "Next.js 16", "React 19", "Tailwind", "GitHub Actions", "Vitest"],
     live: "https://games.hendragunawan.com",
     repo: "https://github.com/hkgunawan/game-ranker",
   },
 ];
 
 export const skills: SkillGroup[] = [
-  { label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Vue.js", "Tailwind CSS", "HTML / CSS"] },
-  { label: "Backend", items: ["Node.js", "PHP", "Laravel", "REST APIs", "Microservices", "RabbitMQ", "WebSockets"] },
-  { label: "Mobile", items: ["React Native", "Flutter"] },
-  { label: "Data", items: ["MySQL", "MongoDB", "Oracle"] },
-  { label: "Cloud & Tooling", items: ["AWS (ECS)", "Docker", "CI/CD", "Git"] },
+  {
+    label: "Backend",
+    items: [
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "NestJS",
+      "Express",
+      "PHP",
+      "Laravel",
+      "REST APIs",
+      "Event-driven APIs",
+      "Microservices",
+      "Kafka",
+      "RabbitMQ",
+      "WebSockets",
+    ],
+  },
+  { label: "Frontend", items: ["React", "Next.js", "React Native", "Vue.js", "Tailwind CSS", "HTML / CSS"] },
+  { label: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Oracle"] },
+  {
+    label: "AI",
+    items: ["Claude Code", "LLM APIs", "Prompt design", "Grounding checks", "Evals", "Structured output"],
+  },
+  { label: "Cloud & Tooling", items: ["AWS (ECS)", "Docker", "GitHub Actions", "Vercel", "Vitest", "Git"] },
 ];
 
 export const education = {

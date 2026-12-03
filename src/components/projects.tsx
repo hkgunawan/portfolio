@@ -12,8 +12,8 @@ export function Projects() {
 
       <Reveal>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-          Side projects I designed, built, and shipped end-to-end — data layer, UI, tests, CI, and production deploy.
-          Both are live and open-source; click through to use them or read the code.
+          Side projects I designed, built with Claude Code, and run in production. Written specs, tests, CI and evals
+          decide when something is done. Both are live, and the code is public.
         </p>
       </Reveal>
 

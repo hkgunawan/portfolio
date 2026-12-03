@@ -17,6 +17,21 @@ function Prompt() {
   );
 }
 
+function Lines({ lines }: { lines: Line[] }) {
+  return lines.map((line, i) => (
+    <div key={i} className="space-y-1">
+      <div>
+        <Prompt />
+        <span className="text-foreground">{line.cmd}</span>
+      </div>
+      <div className="text-muted">
+        <span className="text-accent">{"> "}</span>
+        {line.out}
+      </div>
+    </div>
+  ));
+}
+
 export function HeroTerminal() {
   const reduce = useReducedMotion();
   const [done, setDone] = useState<Line[]>([]);
@@ -61,34 +76,25 @@ export function HeroTerminal() {
   }, [reduce]);
 
   return (
-    <div className="mono min-h-[14.5rem] space-y-2.5 text-[13px] leading-relaxed sm:text-sm">
-      {done.map((line, i) => (
-        <div key={i} className="space-y-1">
-          <div>
-            <Prompt />
-            <span className="text-foreground">{line.cmd}</span>
-          </div>
-          <div className="text-muted">
-            <span className="text-accent">{"> "}</span>
-            {line.out}
-          </div>
-        </div>
-      ))}
-
-      {!finished && (
+    <div className="mono grid grid-cols-1 text-[13px] leading-relaxed sm:text-sm">
+      {/* An invisible copy of the finished text holds the final height, so the page
+          does not jump while the lines are typed. Both blocks share one grid cell. */}
+      <div aria-hidden className="invisible col-start-1 row-start-1 space-y-2.5">
+        <Lines lines={terminalLines} />
         <div>
           <Prompt />
-          <span className="text-foreground">{typing}</span>
-          <span className="cursor" aria-hidden />
+          <span className="cursor" />
         </div>
-      )}
+      </div>
 
-      {finished && (
+      <div className="col-start-1 row-start-1 space-y-2.5">
+        <Lines lines={done} />
         <div>
           <Prompt />
+          {!finished && <span className="text-foreground">{typing}</span>}
           <span className="cursor" aria-hidden />
         </div>
-      )}
+      </div>
     </div>
   );
 }

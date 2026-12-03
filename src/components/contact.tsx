@@ -21,9 +21,8 @@ export function Contact() {
               </div>
               <p className="leading-relaxed text-muted">
                 <span className="text-accent">{"> "}</span>
-                Open to senior full-stack roles — remote (worldwide) or relocation to
-                Singapore, Australia, or New Zealand. Fintech and product teams especially
-                welcome.
+                Questions about my work or one of these projects? Email is the best way to
+                reach me.
               </p>
             </div>
           </TerminalWindow>

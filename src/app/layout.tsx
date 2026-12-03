@@ -22,13 +22,14 @@ export const metadata: Metadata = {
     "Hendra Gunawan",
     "Senior Software Engineer",
     "Full-stack Developer",
+    "TypeScript",
+    "Node.js",
+    "NestJS",
     "React",
     "Next.js",
-    "Node.js",
-    "TypeScript",
+    "PostgreSQL",
+    "Kafka",
     "Fintech",
-    "Singapore",
-    "Remote",
   ],
   authors: [{ name: profile.name }],
   creator: profile.name,
@@ -58,7 +59,18 @@ const personJsonLd = {
   url: "https://hendragunawan.com",
   email: `mailto:${profile.email}`,
   sameAs: [profile.linkedin, profile.github],
-  knowsAbout: ["React", "Next.js", "Node.js", "TypeScript", "PHP", "Laravel", "Fintech"],
+  knowsAbout: [
+    "TypeScript",
+    "Node.js",
+    "NestJS",
+    "React",
+    "Next.js",
+    "PostgreSQL",
+    "Kafka",
+    "PHP",
+    "Laravel",
+    "Fintech",
+  ],
 };
 
 export default function RootLayout({
@@ -67,8 +79,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    // The font variables must sit on <html>: globals.css reads them from :root.
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"

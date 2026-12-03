@@ -34,10 +34,10 @@ export default function OpengraphImage() {
           Senior Software Engineer
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#8b949e", marginTop: 34 }}>
-          React · Next.js · Node.js · TypeScript · PHP / Laravel
+          TypeScript · NestJS · React / Next.js · PostgreSQL · Kafka · PHP / Laravel
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#6e7681", marginTop: 54 }}>
-          Fintech · public-sector · 7+ years shipping production systems
+          Fintech · public-sector · nearly 8 years shipping production systems
         </div>
       </div>
     ),
