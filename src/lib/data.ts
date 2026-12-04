@@ -10,6 +10,7 @@ export type ExperienceItem = {
   company: string;
   role: string;
   period: string;
+  periodNote?: string;
   location: string;
   summary: string;
   highlights: string[];
@@ -69,6 +70,7 @@ export const experience: ExperienceItem[] = [
     company: "AutoWealth",
     role: "Senior Software Engineer",
     period: "Jun 2021 — Present",
+    periodNote: "Senior since Aug 2025",
     location: "Singapore · Remote",
     summary:
       "MAS-licensed robo-advisory platform in Singapore, serving retail and corporate investors.",
@@ -213,11 +215,11 @@ export const skills: SkillGroup[] = [
 
 export const education = {
   school: "Petra Christian University, Surabaya",
-  degree: "B.Sc. Information Technology",
+  degree: "Bachelor’s in Information Technology",
   year: "2018",
 };
 
 export const languages = [
-  "English — full professional proficiency",
+  "English — professional working proficiency",
   "Indonesian — native",
 ];

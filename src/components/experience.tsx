@@ -20,6 +20,7 @@ export function Experience() {
                 </div>
                 <div className="mono text-xs text-muted-2 sm:text-right">
                   <div>{job.period}</div>
+                  {job.periodNote && <div>{job.periodNote}</div>}
                   <div>{job.location}</div>
                 </div>
               </div>
