@@ -2,6 +2,10 @@
 // The page is public, so it carries no internal figures, and government work is
 // described by sector, not by name.
 
+import type { StaticImageData } from "next/image";
+import gameRankerImage from "@/assets/game-ranker.webp";
+import marketsImage from "@/assets/markets.webp";
+
 export type ExperienceItem = {
   company: string;
   role: string;
@@ -30,8 +34,10 @@ export type Project = {
   blurb: string;
   highlights?: string[];
   stack: string[];
+  image: StaticImageData;
   live: string;
   repo: string;
+  links?: { label: string; href: string }[];
 };
 
 export const profile = {
@@ -39,7 +45,7 @@ export const profile = {
   role: "Senior Software Engineer",
   tagline:
     "I build and integrate production fintech and public-sector platforms — full-stack, from API to UI.",
-  badges: ["East Java, Indonesia · UTC+7", "Remote since 2021"],
+  badges: ["East Java, Indonesia · UTC+7", "Remote since 2021", "Builds with Claude Code"],
   email: "hendra@hendragunawan.com",
   linkedin: "https://www.linkedin.com/in/hendra-gunawan-73b04517a",
   github: "https://github.com/hkgunawan",
@@ -55,6 +61,7 @@ export const terminalLines: { cmd: string; out: string }[] = [
   },
   { cmd: "cat focus.txt", out: "Fintech · public-sector · nearly 8 years shipping production systems" },
   { cmd: "cat strengths.txt", out: "Connecting systems that were not built to work together" },
+  { cmd: "cat workflow.txt", out: "Written spec → Claude Code builds → tests, CI and evals decide" },
 ];
 
 export const experience: ExperienceItem[] = [
@@ -137,9 +144,9 @@ export const liveProjects: Project[] = [
     blurb:
       "A live dashboard for gold, crypto, indices and stocks: candlestick and Heikin-Ashi charts, a signals view, a stock screener, an earnings calendar, and real SEC data on insider buys (Form 4) and fund holdings (13F).",
     highlights: [
-      "An LLM writes a short daily brief. It goes live only if every ticker and dollar figure matches the source data. If not, the last good brief stays up.",
-      "The evals are in the repo: a prompt fix took them from 4 of 7 outputs passing to 5 of 5, on a small sample.",
-      "130+ tests run on every push. The scheduled data jobs open an alert when they fail and close it when they recover.",
+      "An LLM writes a short daily brief about insider buys. It goes live only if code confirms every ticker and dollar figure, and that “the largest” really is the largest. If not, the last good brief stays up.",
+      "The evals are public, and so are the mistakes. With the first prompt, the model added numbers up by itself. With the second, the numbers were real but “the largest” was wrong. Now code works out the ranking.",
+      "200+ tests run on every push. The scheduled data jobs open an alert when they fail and close it when they recover.",
       "Supertrend and Ultimate-MACD indicators ported from their TradingView Pine scripts as pure, unit-tested functions.",
     ],
     stack: [
@@ -151,8 +158,13 @@ export const liveProjects: Project[] = [
       "GitHub Actions",
       "Vitest",
     ],
+    image: marketsImage,
     live: "https://markets.hendragunawan.com",
     repo: "https://github.com/hkgunawan/market-dashboard",
+    links: [
+      { label: "Today’s AI brief", href: "https://markets.hendragunawan.com/insiders" },
+      { label: "How it is tested", href: "https://github.com/hkgunawan/market-dashboard/tree/main/evals" },
+    ],
   },
   {
     title: "Game Ranker",
@@ -165,6 +177,7 @@ export const liveProjects: Project[] = [
       "Shareable “best of” pages per year and genre, with generated social-preview cards.",
     ],
     stack: ["TypeScript", "Next.js 16", "React 19", "Tailwind", "GitHub Actions", "Vitest"],
+    image: gameRankerImage,
     live: "https://games.hendragunawan.com",
     repo: "https://github.com/hkgunawan/game-ranker",
   },

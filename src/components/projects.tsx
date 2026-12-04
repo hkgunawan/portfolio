@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight, Code2, Check } from "lucide-react";
 import { liveProjects } from "@/lib/data";
 import { SectionHeader } from "./section-header";
@@ -20,7 +21,24 @@ export function Projects() {
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {liveProjects.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.08}>
-            <article className="card flex h-full flex-col">
+            <article className="card flex h-full flex-col overflow-hidden">
+              {/* The link under the text goes to the same page, so this one is hidden from keyboards and screen readers. */}
+              <a
+                href={p.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={-1}
+                aria-hidden="true"
+                className="-mx-6 -mt-6 mb-5 block border-b border-border"
+              >
+                <Image
+                  src={p.image}
+                  alt=""
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 470px, (min-width: 640px) 50vw, 100vw"
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
+              </a>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-lg font-semibold leading-snug">{p.title}</h3>
                 <span className="mono inline-flex items-center gap-1 text-xs text-accent-2">live ●</span>
@@ -46,7 +64,7 @@ export function Projects() {
                 ))}
               </div>
 
-              <div className="mt-auto flex items-center gap-4 pt-5">
+              <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
                 <a
                   href={p.live}
                   target="_blank"
@@ -63,6 +81,17 @@ export function Projects() {
                 >
                   <Code2 size={14} /> Code
                 </a>
+                {p.links?.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mono inline-flex items-center gap-1 text-sm text-muted hover:text-accent"
+                  >
+                    {l.label} <ArrowUpRight size={14} />
+                  </a>
+                ))}
               </div>
             </article>
           </Reveal>
