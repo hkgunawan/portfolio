@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Code2, Check } from "lucide-react";
-import { liveProjects } from "@/lib/data";
+import { projects } from "@/lib/data";
 import { SectionHeader } from "./section-header";
 import { Reveal } from "./reveal";
 
@@ -8,23 +8,23 @@ export function Projects() {
   return (
     <section id="projects" className="py-16 sm:py-24">
       <Reveal>
-        <SectionHeader index="02" title="Live Projects" />
+        <SectionHeader index="02" title="Projects" />
       </Reveal>
 
       <Reveal>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-          Side projects I designed, built with Claude Code, and run in production. Written specs, tests, CI and evals
-          decide when something is done. Both are live, and the code is public.
+          Side projects I designed and built with Claude Code. Written specs, tests, CI and evals decide when something
+          is done. All the code is public, and Markets and Game Ranker run live.
         </p>
       </Reveal>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
-        {liveProjects.map((p, i) => (
+        {projects.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.08}>
             <article className="card flex h-full flex-col overflow-hidden">
-              {/* The link under the text goes to the same page, so this one is hidden from keyboards and screen readers. */}
+              {/* The first link under the text goes to the same page, so this one is hidden from keyboards and screen readers. */}
               <a
-                href={p.live}
+                href={p.live ?? p.repo}
                 target="_blank"
                 rel="noopener noreferrer"
                 tabIndex={-1}
@@ -41,7 +41,7 @@ export function Projects() {
               </a>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-lg font-semibold leading-snug">{p.title}</h3>
-                <span className="mono inline-flex items-center gap-1 text-xs text-accent-2">live ●</span>
+                {p.live && <span className="mono inline-flex items-center gap-1 text-xs text-accent-2">live ●</span>}
               </div>
               <p className="mt-3 text-sm leading-relaxed text-muted">{p.blurb}</p>
 
@@ -65,19 +65,25 @@ export function Projects() {
               </div>
 
               <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
-                <a
-                  href={p.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mono inline-flex items-center gap-1 text-sm text-accent hover:underline"
-                >
-                  {p.live.replace(/^https?:\/\//, "")} <ArrowUpRight size={14} />
-                </a>
+                {p.live && (
+                  <a
+                    href={p.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mono inline-flex items-center gap-1 text-sm text-accent hover:underline"
+                  >
+                    {p.live.replace(/^https?:\/\//, "")} <ArrowUpRight size={14} />
+                  </a>
+                )}
                 <a
                   href={p.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mono inline-flex items-center gap-1 text-sm text-muted hover:text-accent"
+                  className={
+                    p.live
+                      ? "mono inline-flex items-center gap-1 text-sm text-muted hover:text-accent"
+                      : "mono inline-flex items-center gap-1 text-sm text-accent hover:underline"
+                  }
                 >
                   <Code2 size={14} /> Code
                 </a>

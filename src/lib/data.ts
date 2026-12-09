@@ -5,6 +5,7 @@
 import type { StaticImageData } from "next/image";
 import gameRankerImage from "@/assets/game-ranker.webp";
 import marketsImage from "@/assets/markets.webp";
+import shopLedgerImage from "@/assets/shop-ledger.webp";
 
 export type ExperienceItem = {
   company: string;
@@ -36,7 +37,8 @@ export type Project = {
   highlights?: string[];
   stack: string[];
   image: StaticImageData;
-  live: string;
+  /** Address of the running app. A project without one shows its code only. */
+  live?: string;
   repo: string;
   links?: { label: string; href: string }[];
 };
@@ -140,7 +142,7 @@ export const selectedWork: WorkItem[] = [
   },
 ];
 
-export const liveProjects: Project[] = [
+export const projects: Project[] = [
   {
     title: "Markets",
     blurb:
@@ -182,6 +184,26 @@ export const liveProjects: Project[] = [
     image: gameRankerImage,
     live: "https://games.hendragunawan.com",
     repo: "https://github.com/hkgunawan/game-ranker",
+  },
+  {
+    title: "Shop Ledger",
+    blurb:
+      "Sales, stock, credit and cash records for a small shop: a counter screen with 58 mm receipts, customer and supplier debts, returns, stock cards and daily reports, in Indonesian and English. It rebuilds a shop system I first wrote in 2018.",
+    highlights: [
+      "I reviewed my own 2018 code and found 8 security holes and 12 bugs. Each one now has a test, and the README maps every problem to its test.",
+      "Nothing is edited or deleted: a wrong sale is voided and stays on record. Every change runs in one transaction that locks the rows it changes.",
+      "When two devices sell the last item at the same moment, one sale goes through and the other cashier is told it’s sold out. A test checks this with two real PHP processes on one database.",
+      "200+ Pest tests, Larastan at level 7 and Pint run on every push.",
+    ],
+    stack: ["PHP 8.4", "Laravel 13", "Livewire 4", "SQLite", "Pest", "Larastan", "GitHub Actions"],
+    image: shopLedgerImage,
+    repo: "https://github.com/hkgunawan/shop-ledger",
+    links: [
+      {
+        label: "What I fixed from 2018",
+        href: "https://github.com/hkgunawan/shop-ledger#what-i-fixed-from-my-2018-version",
+      },
+    ],
   },
 ];
 
