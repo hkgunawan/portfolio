@@ -23,6 +23,10 @@ export type WorkItem = {
   context: string;
   problem: string;
   solution: string;
+  /** How it ended, or how far it is for work still going on. */
+  result?: string;
+  /** Label in front of `result`. Defaults to "result"; use "so far" for work in progress. */
+  resultLabel?: string;
   stack: string[];
 };
 
@@ -78,7 +82,7 @@ export const experience: ExperienceItem[] = [
       "MAS-licensed robo-advisory platform in Singapore, serving retail and corporate investors.",
     highlights: [
       "Core platform team on a company-wide modernization, from an established PHP platform to an event-driven architecture.",
-      "Responsible for integrations with outside partners, from the first API test to production: brokers, e-signature and client onboarding.",
+      "Main author of the broker integrations that almost every client action runs on, from the first API test to production; also e-signatures and client onboarding.",
       "Build and maintain the web and mobile apps that retail and corporate investors use.",
     ],
     stack: [
@@ -119,7 +123,9 @@ export const selectedWork: WorkItem[] = [
     problem:
       "Automated investing only works if trades execute reliably across several brokers, each with a different API and different ways to fail.",
     solution:
-      "Built the API integration layer for Moomoo, iFAST and Phillip Securities that automated trade execution runs on, plus legally binding e-signatures through Dropbox Sign. Where an API and its documentation differ, I test every parameter and cover the real behaviour with automated tests.",
+      "Main author of the API integrations with Moomoo, iFAST and Phillip Securities that almost every client action runs on: account opening, deposits, withdrawals, currency exchange, and fund and ETF orders. Plus legally binding e-signatures through Dropbox Sign, which replaced manual signing.",
+    result:
+      "iFAST's API didn't match its documentation, so I tested every parameter with automated tests, logged hundreds of gaps in a tracker shared with their team, and chased them daily until it shipped. Both companies then used that tracker as the API's real documentation.",
     stack: ["Node.js", "PHP / Laravel", "REST", "AWS"],
   },
   {
@@ -129,6 +135,8 @@ export const selectedWork: WorkItem[] = [
       "A government careers platform wanted to show each job seeker the most relevant articles and events, but the data was spread across four separate services.",
     solution:
       "Sole person in charge of the recommendation engine: agreed the matching rules with stakeholders, built the backend and the screens, and took it to production. Also integrated an external identity API and kept persona updates separate from it, so its errors could not break them.",
+    result:
+      "Live after the client's formal acceptance testing. I checked the data before designing, so it recommends from the whole catalogue, not only the small part the outside system tracked.",
     stack: ["TypeScript", "Next.js", "Node.js", "MongoDB", "RabbitMQ", "AWS ECS"],
   },
   {
@@ -138,6 +146,8 @@ export const selectedWork: WorkItem[] = [
       "A mature, revenue-critical PHP platform has to keep serving live clients while a new event-driven system is built next to it.",
     solution:
       "Building the integration service that connects the two, and contributing to the new domain services, so the move can happen step by step instead of in one risky switch.",
+    result: "The integration service, and work in six of the new domain services.",
+    resultLabel: "so far",
     stack: ["TypeScript", "NestJS", "PostgreSQL", "Kafka", "PHP"],
   },
 ];
@@ -150,7 +160,7 @@ export const projects: Project[] = [
     highlights: [
       "An LLM writes a short daily brief about insider buys. It goes live only if code confirms every ticker and dollar figure, and that “the largest” really is the largest. If not, the last good brief stays up.",
       "The evals are public, and so are the mistakes. With the first prompt, the model added numbers up by itself. With the second, the numbers were real but “the largest” was wrong. Now code works out the ranking.",
-      "200+ tests run on every push. The scheduled data jobs open an alert when they fail and close it when they recover.",
+      "360+ tests run on every push. The scheduled data jobs open an alert when they fail and close it when they recover.",
       "Supertrend and Ultimate-MACD indicators ported from their TradingView Pine scripts as pure, unit-tested functions.",
     ],
     stack: [
@@ -193,7 +203,7 @@ export const projects: Project[] = [
       "I reviewed my own 2018 code and found 8 security holes and 12 bugs. Each one now has a test, and the README maps every problem to its test.",
       "Nothing is edited or deleted: a wrong sale is voided and stays on record. Every change runs in one transaction that locks the rows it changes.",
       "When two devices sell the last item at the same moment, one sale goes through and the other cashier is told it’s sold out. A test checks this with two real PHP processes on one database.",
-      "200+ Pest tests, Larastan at level 7 and Pint run on every push.",
+      "290+ Pest tests, Larastan at level 7 and Pint run on every push.",
     ],
     stack: ["PHP 8.4", "Laravel 13", "Livewire 4", "SQLite", "Pest", "Larastan", "GitHub Actions"],
     image: shopLedgerImage,

@@ -23,6 +23,12 @@ export function Work() {
                 <span className="mono text-accent-2">solution · </span>
                 {item.solution}
               </p>
+              {item.result && (
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  <span className="mono text-accent">{item.resultLabel ?? "result"} · </span>
+                  {item.result}
+                </p>
+              )}
               <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
                 {item.stack.map((s) => (
                   <span key={s} className="chip">
