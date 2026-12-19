@@ -1,20 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
-export function ThemeToggle() {
-  const [light, setLight] = useState(false);
-  const [mounted, setMounted] = useState(false);
+// The script in layout.tsx puts the "light" class on <html> before the page shows, so the
+// class is the one place that knows the theme. The server can't know it and says dark.
+const isLight = () => document.documentElement.classList.contains("light");
 
-  useEffect(() => {
-    setLight(document.documentElement.classList.contains("light"));
-    setMounted(true);
-  }, []);
+function onThemeChange(callback: () => void) {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+
+export function ThemeToggle() {
+  const light = useSyncExternalStore(onThemeChange, isLight, () => false);
 
   function toggle() {
     const next = !light;
-    setLight(next);
     document.documentElement.classList.toggle("light", next);
     try {
       localStorage.setItem("theme", next ? "light" : "dark");
@@ -30,7 +33,7 @@ export function ThemeToggle() {
       aria-label={light ? "Switch to dark theme" : "Switch to light theme"}
       className="grid h-9 w-9 place-items-center rounded-md border border-border text-muted transition-colors hover:border-accent hover:text-foreground"
     >
-      {mounted && light ? <Moon size={16} /> : <Sun size={16} />}
+      {light ? <Moon size={16} /> : <Sun size={16} />}
     </button>
   );
 }

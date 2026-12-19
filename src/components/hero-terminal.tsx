@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { terminalLines } from "@/lib/data";
 
 type Line = { cmd: string; out: string };
+
+const REDUCED = "(prefers-reduced-motion: reduce)";
+
+function onMotionChange(callback: () => void) {
+  const query = window.matchMedia(REDUCED);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
 
 function Prompt() {
   return (
@@ -33,17 +40,14 @@ function Lines({ lines }: { lines: Line[] }) {
 }
 
 export function HeroTerminal() {
-  const reduce = useReducedMotion();
+  // The server can't know the setting, so the first render is the same for everyone.
+  const reduce = useSyncExternalStore(onMotionChange, () => window.matchMedia(REDUCED).matches, () => false);
   const [done, setDone] = useState<Line[]>([]);
   const [typing, setTyping] = useState("");
   const [finished, setFinished] = useState(false);
 
   useEffect(() => {
-    if (reduce) {
-      setDone(terminalLines);
-      setFinished(true);
-      return;
-    }
+    if (reduce) return; // all lines show at once
 
     let cancelled = false;
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -88,10 +92,10 @@ export function HeroTerminal() {
       </div>
 
       <div className="col-start-1 row-start-1 space-y-2.5">
-        <Lines lines={done} />
+        <Lines lines={reduce ? terminalLines : done} />
         <div>
           <Prompt />
-          {!finished && <span className="text-foreground">{typing}</span>}
+          {!reduce && !finished && <span className="text-foreground">{typing}</span>}
           <span className="cursor" aria-hidden />
         </div>
       </div>
