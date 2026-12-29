@@ -16,6 +16,8 @@ export type ExperienceItem = {
   summary: string;
   highlights: string[];
   stack: string[];
+  /** What came later, in its own row, so it doesn't look as old as the job. */
+  newerStack?: { since: string; items: string[] };
 };
 
 export type WorkItem = {
@@ -57,14 +59,14 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/hendra-gunawan-73b04517a",
   github: "https://github.com/hkgunawan",
   summary:
-    "Senior full-stack engineer with nearly 8 years in fintech, e-commerce and the public sector. Main stack: TypeScript, Node.js (NestJS), React / Next.js, PostgreSQL and Kafka, plus PHP / Laravel. Strongest at connecting systems that were not built to work together.",
+    "Senior full-stack engineer with nearly 8 years in fintech, e-commerce and the public sector. Main stack: TypeScript, Node.js (NestJS, Express), React / Next.js, PHP / Laravel, PostgreSQL and MySQL. Strongest at connecting systems that were not built to work together.",
 };
 
 export const terminalLines: { cmd: string; out: string }[] = [
   { cmd: "whoami", out: "Hendra Gunawan — Senior Software Engineer" },
   {
     cmd: "cat stack.txt",
-    out: "TypeScript · Node.js · NestJS · React · Next.js · PostgreSQL · Kafka · PHP · Laravel",
+    out: "TypeScript · Node.js · NestJS · React · Next.js · PHP · Laravel · PostgreSQL · MySQL",
   },
   { cmd: "cat focus.txt", out: "Fintech · public-sector · nearly 8 years shipping production systems" },
   { cmd: "cat strengths.txt", out: "Connecting systems that were not built to work together" },
@@ -85,20 +87,8 @@ export const experience: ExperienceItem[] = [
       "Main author of the broker integrations that almost every client action runs on, from the first API test to production; also e-signatures and client onboarding.",
       "Build and maintain the web and mobile apps that retail and corporate investors use.",
     ],
-    stack: [
-      "TypeScript",
-      "NestJS",
-      "React",
-      "React Native",
-      "PHP",
-      "Laravel",
-      "PostgreSQL",
-      "MySQL",
-      "Oracle",
-      "Kafka",
-      "AWS",
-      "Docker",
-    ],
+    stack: ["PHP", "Laravel", "JavaScript", "React", "React Native", "MySQL", "Oracle", "AWS", "Docker"],
+    newerStack: { since: "since Aug 2026", items: ["TypeScript", "NestJS", "PostgreSQL", "Kafka"] },
   },
   {
     company: "Asia Commerce Network",
@@ -199,7 +189,7 @@ export const projects: Project[] = [
     blurb:
       "Sales, stock, credit and cash records for a small shop: a counter screen with 58 mm receipts, customer and supplier debts, returns, stock cards and daily reports, in Indonesian and English. It rebuilds a shop system I first wrote in 2018.",
     highlights: [
-      "I reviewed my own 2018 code and found 8 security holes and 12 bugs. Each one now has a test, and the README maps every problem to its test.",
+      "I reviewed my own 2018 code, found 8 security holes and 12 bugs, and fixed each one with tests to prove it. The README lists every problem with its test.",
       "Nothing is edited or deleted: a wrong sale is voided and stays on record. Every change runs in one transaction that locks the rows it changes.",
       "When two devices sell the last item at the same moment, one sale goes through and the other cashier is told it’s sold out. A test checks this with two real PHP processes on one database.",
       "290+ Pest tests, Larastan at level 7 and Pint run on every push.",

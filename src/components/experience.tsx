@@ -43,6 +43,16 @@ export function Experience() {
                   </span>
                 ))}
               </div>
+              {job.newerStack && (
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <span className="mono text-xs text-muted-2">{job.newerStack.since}</span>
+                  {job.newerStack.items.map((s) => (
+                    <span key={s} className="chip">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              )}
             </article>
           </Reveal>
         ))}
