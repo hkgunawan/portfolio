@@ -89,7 +89,6 @@ export const experience: ExperienceItem[] = [
       "TypeScript",
       "NestJS",
       "React",
-      "Next.js",
       "React Native",
       "PHP",
       "Laravel",
@@ -126,7 +125,7 @@ export const selectedWork: WorkItem[] = [
       "Main author of the API integrations with Moomoo, iFAST and Phillip Securities that almost every client action runs on: account opening, deposits, withdrawals, currency exchange, and fund and ETF orders. Plus legally binding e-signatures through Dropbox Sign, which replaced manual signing.",
     result:
       "iFAST's API didn't match its documentation, so I tested every parameter with automated tests, logged hundreds of gaps in a tracker shared with their team, and chased them daily until it shipped. Both companies then used that tracker as the API's real documentation.",
-    stack: ["Node.js", "PHP / Laravel", "REST", "AWS"],
+    stack: ["Node.js", "PHP", "REST", "AWS"],
   },
   {
     title: "Recommendation Engine for a Careers Platform",
@@ -145,8 +144,8 @@ export const selectedWork: WorkItem[] = [
     problem:
       "A mature, revenue-critical PHP platform has to keep serving live clients while a new event-driven system is built next to it.",
     solution:
-      "Building the integration service that connects the two, and contributing to the new domain services, so the move can happen step by step instead of in one risky switch.",
-    result: "The integration service, and work in six of the new domain services.",
+      "Helped build the integration service that connects the two, and contributed to the new domain services, so the move can happen step by step instead of in one risky switch.",
+    result: "Parts of the integration service, and work in six of the new domain services.",
     resultLabel: "so far",
     stack: ["TypeScript", "NestJS", "PostgreSQL", "Kafka", "PHP"],
   },
@@ -240,7 +239,7 @@ export const skills: SkillGroup[] = [
   { label: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Oracle"] },
   {
     label: "AI",
-    items: ["Claude Code", "LLM APIs", "Prompt design", "Grounding checks", "Evals", "Structured output"],
+    items: ["Claude Code", "LLM APIs", "Prompt design", "Grounding checks", "Evals"],
   },
   { label: "Cloud & Tooling", items: ["AWS (ECS)", "Docker", "GitHub Actions", "Vercel", "Vitest", "Git"] },
 ];

@@ -6,7 +6,7 @@ A single-page site with a dark, terminal-inspired aesthetic.
 
 ## Tech
 
-- [Next.js 15](https://nextjs.org) (App Router) + React 19
+- [Next.js 16](https://nextjs.org) (App Router) + React 19
 - TypeScript
 - Tailwind CSS v4
 - [Motion](https://motion.dev) for animation
